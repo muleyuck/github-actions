@@ -85,9 +85,9 @@ references in CI.
 
 ```
 mise install
-mise exec -- actionlint
+mise exec -- jactionlint
 ./tests/assert-action-refs.sh
 ```
 
-On push and pull request, `validate.yml` runs actionlint, the reference check,
+On push and pull request, `validate.yml` runs jactionlint, the reference check,
 and the composite actions against the minimal projects under `tests/fixtures/`.

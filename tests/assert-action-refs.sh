@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# actionlint does not verify action reference paths at all, and the reusable
+# jactionlint does not verify action reference paths at all, and the reusable
 # workflows are never executed here, so a typo in one of them would only
 # surface in the consumer repositories. Check every form of reference in the
 # workflows and the composite actions instead (./ and $/): each must resolve to
