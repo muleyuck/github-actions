@@ -18,18 +18,24 @@ inputs:
     required: false
     default: "."
 
+# release-please prefixes the outputs of a non-root package with its path, so
+# the output key is computed from the path input.
 outputs:
   release_created:
     description: "true when a release was created"
+    # jactionlint ignore=obfuscation
     value: ${{ inputs.path == '.' && steps.release.outputs.release_created || steps.release.outputs[format('{0}--release_created', inputs.path)] }}
   tag_name:
     description: "Name of the created tag"
+    # jactionlint ignore=obfuscation
     value: ${{ inputs.path == '.' && steps.release.outputs.tag_name || steps.release.outputs[format('{0}--tag_name', inputs.path)] }}
   version:
     description: "Version that was released"
+    # jactionlint ignore=obfuscation
     value: ${{ inputs.path == '.' && steps.release.outputs.version || steps.release.outputs[format('{0}--version', inputs.path)] }}
   sha:
     description: "Commit SHA the release points at"
+    # jactionlint ignore=obfuscation
     value: ${{ inputs.path == '.' && steps.release.outputs.sha || steps.release.outputs[format('{0}--sha', inputs.path)] }}
 
 runs:

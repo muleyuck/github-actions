@@ -1,6 +1,9 @@
 name: release
 
 on:
+  # Runs only after validate succeeds on a push to main (see the job condition)
+  # and reads nothing from the triggering run but its conclusion and event.
+  # jactionlint ignore=dangerous-triggers
   workflow_run:
     workflows:
       - validate
@@ -13,6 +16,9 @@ permissions: {}
 defaults:
   run:
     shell: bash
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
 
 jobs:
   release-please:
@@ -33,8 +39,8 @@ jobs:
           fetch-depth: 0
 
       # Calls the composite action directly instead of the release-please.yml
-      # reusable workflow: that workflow resolves the action through @v1, which
-      # does not exist until this workflow has published it once.
+      # reusable workflow: moving the major tag needs the release commit, and
+      # that workflow does not output it.
       - id: release
         uses: ./actions/common/release-please
         with:

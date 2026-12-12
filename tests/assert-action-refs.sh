@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
-# actionlint does not verify action reference paths at all, and the reusable
+# jactionlint does not verify action reference paths at all, and the reusable
 # workflows are never executed here, so a typo in one of them would only
 # surface in the consumer repositories. Check every form of reference in the
-# workflows and the composite actions instead (./, $/ and remote): each must
-# resolve to an action.yml, and remote self-references must be at @v1.
+# workflows and the composite actions instead (./ and $/): each must resolve to
+# an action.yml. A remote self-reference is refused: $/ already resolves to this
+# repository at the commit that runs, so a remote one could only drift from it.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
@@ -16,10 +17,10 @@ fail() {
 while read -r ref; do
   dir=${ref#./}
   dir=${dir#'$/'}
-  dir=${dir#muleyuck/github-actions/}
-  if [[ $ref == *@* ]]; then
-    [[ ${ref##*@} == v1 ]] || fail "$ref must be pinned at @v1"
+  if [[ $ref == muleyuck/github-actions/* ]]; then
     dir=${dir%@*}
+    fail "$ref must be written as \$/${dir#muleyuck/github-actions/}"
+    continue
   fi
   [[ -f $dir/action.yml ]] || fail "$ref does not resolve to $dir/action.yml"
 done < <(grep -rhoE '(\./|\$/|muleyuck/github-actions/)actions/[a-z0-9/-]+(@[A-Za-z0-9._-]+)?' .github/workflows actions | sort -u)

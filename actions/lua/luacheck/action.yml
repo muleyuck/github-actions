@@ -26,4 +26,7 @@ runs:
       working-directory: ${{ inputs.working-directory }}
       env:
         PATHS: ${{ inputs.paths }}
-      run: luacheck $PATHS
+      run: |
+        # paths is space separated, so it is split on purpose.
+        # shellcheck disable=SC2086
+        luacheck $PATHS

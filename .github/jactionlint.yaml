@@ -1,0 +1,3 @@
+rules:
+  # Only the pedantic profile reports an ignore comment that suppresses nothing.
+  unused-ignore: error
