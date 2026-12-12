@@ -31,7 +31,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: muleyuck/github-actions/actions/go/setup@v1
+      - uses: $/actions/go/setup
         with:
           install-args: ${{ inputs.install-args }}
 

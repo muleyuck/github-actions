@@ -53,7 +53,7 @@ jobs:
       version: ${{ steps.release.outputs.version }}
     steps:
       - id: release
-        uses: muleyuck/github-actions/actions/common/release-please@v1
+        uses: $/actions/common/release-please
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           config-file: ${{ inputs.config-file }}

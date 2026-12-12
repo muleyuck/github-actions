@@ -74,11 +74,12 @@ input or output, changing a default, or requiring a permission the calling job
 does not already grant. Leave `v1` where it is, tag `v2`, and every consumer
 gets a Dependabot pull request to move from `@v1` to `@v2`.
 
-A reusable workflow references a composite action as
-`muleyuck/github-actions/actions/<path>@v1`, so moving `v1` switches the
-workflow and the action together. `tests/assert-action-refs.sh` enforces that
-pinning in CI, and those references have to be rewritten when the major
-version changes.
+A reusable workflow references a composite action as `$/actions/<path>`.
+`$/` resolves to this repository at the commit the workflow runs from, so a
+workflow and its actions always come from the same commit, whether the caller
+uses `@v1` or a commit SHA. It needs runner 2.336.0 or newer.
+`tests/assert-action-refs.sh` refuses `muleyuck/github-actions/actions/...`
+references in CI.
 
 ## Development
 

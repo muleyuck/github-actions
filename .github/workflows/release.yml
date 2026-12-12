@@ -39,8 +39,8 @@ jobs:
           fetch-depth: 0
 
       # Calls the composite action directly instead of the release-please.yml
-      # reusable workflow: that workflow resolves the action through @v1, which
-      # does not exist until this workflow has published it once.
+      # reusable workflow: moving the major tag needs the release commit, and
+      # that workflow does not output it.
       - id: release
         uses: ./actions/common/release-please
         with:

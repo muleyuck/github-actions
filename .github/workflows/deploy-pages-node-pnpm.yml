@@ -47,7 +47,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: muleyuck/github-actions/actions/node/setup@v1
+      - uses: $/actions/node/setup
         with:
           install-args: ${{ inputs.install-args }}
 

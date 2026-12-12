@@ -35,7 +35,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: muleyuck/github-actions/actions/lua/luacheck@v1
+      - uses: $/actions/lua/luacheck
         with:
           paths: ${{ inputs.lua-paths }}
 
@@ -49,7 +49,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: muleyuck/github-actions/actions/lua/stylua@v1
+      - uses: $/actions/lua/stylua
         with:
           paths: ${{ inputs.lua-paths }}
           token: ${{ secrets.GITHUB_TOKEN }}
@@ -64,7 +64,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: muleyuck/github-actions/actions/lua/setup-neovim@v1
+      - uses: $/actions/lua/setup-neovim
         with:
           version: ${{ inputs.neovim-version }}
       - name: Run tests
