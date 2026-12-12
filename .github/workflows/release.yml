@@ -1,6 +1,9 @@
 name: release
 
 on:
+  # Runs only after validate succeeds on a push to main (see the job condition)
+  # and reads nothing from the triggering run but its conclusion and event.
+  # jactionlint ignore=dangerous-triggers
   workflow_run:
     workflows:
       - validate
@@ -13,6 +16,9 @@ permissions: {}
 defaults:
   run:
     shell: bash
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
 
 jobs:
   release-please:
