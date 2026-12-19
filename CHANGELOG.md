@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.4.3](https://github.com/muleyuck/github-actions/compare/v1.4.2...v1.4.3) (2026-12-19)
+
+
+### Dependencies
+
+* update dependency jactionlint to v2.7.2 ([#30](https://github.com/muleyuck/github-actions/issues/30)) ([dff6c6e](https://github.com/muleyuck/github-actions/commit/dff6c6e61a300ba8c5d71d3ac3a16817308358f3))
+* update github-actions dependencies ([#31](https://github.com/muleyuck/github-actions/issues/31)) ([d652d59](https://github.com/muleyuck/github-actions/commit/d652d59226b8385de46c9a1bad4c49954b9d1fe7))
+
 ## [1.4.2](https://github.com/muleyuck/github-actions/compare/v1.4.1...v1.4.2) (2026-12-12)
 
 
