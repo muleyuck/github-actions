@@ -134,7 +134,7 @@ jobs:
 
   fixture-homebrew:
     name: fixture (homebrew)
-    runs-on: macos-latest
+    runs-on: macos-15
     timeout-minutes: 10
     permissions:
       contents: read
