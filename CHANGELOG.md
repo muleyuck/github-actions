@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.4.3](https://github.com/muleyuck/github-actions/compare/v1.4.2...v1.4.3) (2027-01-02)
+
+
+### Dependencies
+
+* update dependency arbitre to v3.2.0 ([#37](https://github.com/muleyuck/github-actions/issues/37)) ([2a36ca5](https://github.com/muleyuck/github-actions/commit/2a36ca53a36c1d757732e7bfbca39a753ebf1cd9))
+* update dependency jactionlint to v2.7.2 ([#30](https://github.com/muleyuck/github-actions/issues/30)) ([dff6c6e](https://github.com/muleyuck/github-actions/commit/dff6c6e61a300ba8c5d71d3ac3a16817308358f3))
+* update github-actions dependencies ([#31](https://github.com/muleyuck/github-actions/issues/31)) ([d652d59](https://github.com/muleyuck/github-actions/commit/d652d59226b8385de46c9a1bad4c49954b9d1fe7))
+* update github-actions dependencies ([#33](https://github.com/muleyuck/github-actions/issues/33)) ([872d352](https://github.com/muleyuck/github-actions/commit/872d352557ebded56626a1f4bdd03c42b4ba8dc6))
+* update jdx/mise-action action to v5.8.0 ([#38](https://github.com/muleyuck/github-actions/issues/38)) ([d33453d](https://github.com/muleyuck/github-actions/commit/d33453ddf5839943d57a5f55b1508852d9311746))
+
 ## [1.4.2](https://github.com/muleyuck/github-actions/compare/v1.4.1...v1.4.2) (2026-12-12)
 
 
